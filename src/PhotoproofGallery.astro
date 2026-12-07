@@ -59,7 +59,7 @@ const {
 const g = normalizeGalleryProps({ gallery, layout, label, height, align, newTab, origin });
 const valid = g.slug !== "";
 if (!valid && strict) {
-  throw new Error(`[@photoproof/astro] "${String(gallery)}" is not a photoproof.io gallery. Use the gallery code or the full client link.`);
+  throw new Error(`[photoproof-astro] "${String(gallery)}" is not a photoproof.io gallery. Use the gallery code or the full client link.`);
 }
 const showDevNote = !valid && import.meta.env.DEV;
 const text = g.label || "View your gallery";
@@ -69,7 +69,7 @@ const target = g.newTab ? "_blank" : undefined;
 {
   showDevNote && (
     <p class="photoproof-notice" role="note">
-      @photoproof/astro: <code>gallery</code> must be a gallery code or a client link, for example{" "}
+      photoproof-astro: <code>gallery</code> must be a gallery code or a client link, for example{" "}
       <code>gallery="smith-wedding-ab12cd"</code>. This note only shows in development.
     </p>
   )

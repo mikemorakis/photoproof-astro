@@ -1,5 +1,5 @@
 {
-  "name": "@photoproof/astro",
+  "name": "photoproof-astro",
   "version": "0.1.0",
   "description": "Astro component for photoproof.io: show a client gallery on your Astro site as a button, a text link or an embedded gallery. Zero client-side JavaScript.",
   "keywords": [

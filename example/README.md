@@ -1,4 +1,4 @@
-# @photoproof/astro example
+# photoproof-astro example
 
 A small Astro site that uses `<PhotoproofGallery />` in all three layouts, plus an on-demand (SSR) route at `/clients/[code]`.
 

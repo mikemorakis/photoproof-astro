@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@astrojs/node": "^11.1.15",
-    "@photoproof/astro": "file:../photoproof-astro-0.1.0.tgz",
+    "photoproof-astro": "file:../photoproof-astro-0.1.0.tgz",
     "astro": "^7.4.14"
   }
 }

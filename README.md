@@ -1,4 +1,4 @@
-# @photoproof/astro
+# photoproof-astro
 
 Show a [photoproof.io](https://photoproof.io/astro) client gallery on your Astro site: a "View your gallery" button, a text link, or the gallery embedded on the page.
 
@@ -13,7 +13,7 @@ photoproof.io is a photo proofing service. This package does not create gallerie
 ## Install
 
 ```sh
-npm install @photoproof/astro
+npm install photoproof-astro
 ```
 
 Needs Astro 4.9 or newer. There is no integration to add to `astro.config`.
@@ -22,7 +22,7 @@ Needs Astro 4.9 or newer. There is no integration to add to `astro.config`.
 
 ```astro
 ---
-import { PhotoproofGallery } from "@photoproof/astro";
+import { PhotoproofGallery } from "photoproof-astro";
 ---
 
 <!-- Button (default) -->
@@ -36,7 +36,7 @@ import { PhotoproofGallery } from "@photoproof/astro";
 ```
 
 `gallery` can be the gallery code (the last part of the client link), a `/g/code` path or the full link. You can also import by path:
-`import PhotoproofGallery from "@photoproof/astro/PhotoproofGallery.astro"`.
+`import PhotoproofGallery from "photoproof-astro/PhotoproofGallery.astro"`.
 
 ## Props
 
@@ -73,7 +73,7 @@ PUBLIC_PHOTOPROOF_ORIGIN=https://galleries.example.com
 ```astro
 ---
 // src/pages/clients/[code].astro, with output: "server" or prerender = false
-import { PhotoproofGallery } from "@photoproof/astro";
+import { PhotoproofGallery } from "photoproof-astro";
 const { code } = Astro.params;
 ---
 
@@ -96,7 +96,7 @@ The component inherits your fonts and uses class names that start with `photopro
 
 ## Helpers
 
-`@photoproof/astro` also exports the functions the component uses, for your own code: `parseGallery(input, origin?)`, `galleryUrl(slug, origin?)`, `resolveOrigin(origin?)` and `normalizeGalleryProps(props)`.
+`photoproof-astro` also exports the functions the component uses, for your own code: `parseGallery(input, origin?)`, `galleryUrl(slug, origin?)`, `resolveOrigin(origin?)` and `normalizeGalleryProps(props)`.
 
 ## The embedded gallery
 
