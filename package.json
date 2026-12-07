@@ -1,0 +1,64 @@
+{
+  "name": "@photoproof/astro",
+  "version": "0.1.0",
+  "description": "Astro component for photoproof.io: show a client gallery on your Astro site as a button, a text link or an embedded gallery. Zero client-side JavaScript.",
+  "keywords": [
+    "astro-component",
+    "withastro",
+    "astro",
+    "photoproof",
+    "photoproof.io",
+    "photography",
+    "photographers",
+    "client-gallery",
+    "photo-proofing",
+    "gallery",
+    "embed",
+    "iframe",
+    "a11y",
+    "ui"
+  ],
+  "homepage": "https://photoproof.io/astro",
+  "bugs": {
+    "url": "https://github.com/mikemorakis/photoproof-astro/issues",
+    "email": "support@photoproof.io"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mikemorakis/photoproof-astro.git"
+  },
+  "author": "photoproof.io (https://photoproof.io)",
+  "license": "GPL-2.0-or-later",
+  "type": "module",
+  "sideEffects": false,
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./PhotoproofGallery.astro": "./src/PhotoproofGallery.astro",
+    "./lib": "./src/lib.ts",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.ts",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "astro check",
+    "pack:check": "npm pack --dry-run"
+  },
+  "peerDependencies": {
+    "astro": ">=4.9.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "astro": "^7.4.14",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  },
+  "engines": {
+    "node": ">=18.20.8"
+  }
+}

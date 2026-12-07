@@ -1,0 +1,248 @@
+---
+/**
+ * <PhotoproofGallery /> shows a photoproof.io client gallery on an Astro site: a button (default), a text link
+ * or the gallery embedded on the page. Same options as the photoproof.io WordPress plugin shortcode.
+ *
+ * Zero client-side JavaScript. Server-rendered HTML plus a few lines of scoped CSS, so it works with static
+ * builds and with on-demand (SSR) rendering.
+ */
+import type { HTMLAttributes } from "astro/types";
+import { normalizeGalleryProps } from "./lib.ts";
+import type { GalleryAlign, GalleryLayout } from "./lib.ts";
+
+export interface PhotoproofGalleryProps extends Omit<HTMLAttributes<"div">, "title" | "height"> {
+  /** Gallery code (the slug in the client link), a /g/code path, or the full gallery link. */
+  gallery: string;
+  /** "button" (default), "link" (text link) or "grid" (the gallery embedded in an iframe). */
+  layout?: GalleryLayout;
+  /** Button or link text. Default "View your gallery". */
+  label?: string;
+  /** Height of the embedded gallery in pixels, 300 to 2000. Default 720. Only for layout="grid". */
+  height?: number | string;
+  /** Alignment of the button or link. Default "left". */
+  align?: GalleryAlign;
+  /** Open the gallery in a new tab (button and link). Default true. */
+  newTab?: boolean;
+  /** Accessible name of the embedded frame. Default "Client gallery on photoproof.io". */
+  title?: string;
+  /** Text of the fallback link under the embed. Say that it opens a new tab. Default "Open the gallery in a new tab". */
+  fallbackLabel?: string;
+  /** Hidden hint read by screen readers on links that open a new tab. Default "(opens in a new tab)". */
+  newTabLabel?: string;
+  /**
+   * photoproof.io origin. Default https://photoproof.io. Set it for a Studio custom gallery domain or a preview
+   * deployment. Only https (or http on localhost) is accepted. Can also be set site-wide with PUBLIC_PHOTOPROOF_ORIGIN.
+   */
+  origin?: string;
+  /** Throw at render time when `gallery` is not a valid gallery. Default false: nothing is rendered (a note is shown in dev). */
+  strict?: boolean;
+}
+
+type Props = PhotoproofGalleryProps;
+
+const {
+  gallery,
+  layout,
+  label,
+  height,
+  align,
+  newTab,
+  title = "Client gallery on photoproof.io",
+  fallbackLabel = "Open the gallery in a new tab",
+  newTabLabel = "(opens in a new tab)",
+  origin = import.meta.env.PUBLIC_PHOTOPROOF_ORIGIN,
+  strict = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const g = normalizeGalleryProps({ gallery, layout, label, height, align, newTab, origin });
+const valid = g.slug !== "";
+if (!valid && strict) {
+  throw new Error(`[@photoproof/astro] "${String(gallery)}" is not a photoproof.io gallery. Use the gallery code or the full client link.`);
+}
+const showDevNote = !valid && import.meta.env.DEV;
+const text = g.label || "View your gallery";
+const rel = g.newTab ? "noopener noreferrer" : undefined;
+const target = g.newTab ? "_blank" : undefined;
+---
+{
+  showDevNote && (
+    <p class="photoproof-notice" role="note">
+      @photoproof/astro: <code>gallery</code> must be a gallery code or a client link, for example{" "}
+      <code>gallery="smith-wedding-ab12cd"</code>. This note only shows in development.
+    </p>
+  )
+}
+{
+  valid && g.layout === "grid" && (
+    <div class:list={["photoproof-embed", className]} {...rest}>
+      <iframe
+        class="photoproof-embed__frame"
+        src={g.url}
+        title={title}
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads"
+        style={`height:${g.height}px`}
+      />
+      <p class="photoproof-embed__fallback">
+        <a href={g.url} target="_blank" rel="noopener noreferrer">
+          {fallbackLabel}
+        </a>
+      </p>
+    </div>
+  )
+}
+{
+  valid && g.layout === "link" && (
+    <p class:list={["photoproof-link-wrap", `photoproof-align-${g.align}`, className]} {...rest}>
+      <a class="photoproof-link" href={g.url} target={target} rel={rel}>
+        {text}
+        {g.newTab && <span class="photoproof-sr-only"> {newTabLabel}</span>}
+      </a>
+    </p>
+  )
+}
+{
+  valid && g.layout === "button" && (
+    <div class:list={["photoproof-button-wrap", `photoproof-align-${g.align}`, className]} {...rest}>
+      <a class="photoproof-button" href={g.url} target={target} rel={rel}>
+        <span class="photoproof-button__label">{text}</span>
+        <span class="photoproof-button__arrow" aria-hidden="true">
+          &rarr;
+        </span>
+        {g.newTab && <span class="photoproof-sr-only"> {newTabLabel}</span>}
+      </a>
+    </div>
+  )
+}
+
+<style is:global>
+  /*
+   * photoproof.io for Astro. Dark button, lime only as an accent. Inherits your fonts.
+   * Override with CSS variables: --photoproof-bg, --photoproof-fg, --photoproof-accent, --photoproof-focus, --photoproof-radius.
+   */
+  .photoproof-button-wrap,
+  .photoproof-link-wrap {
+    margin: 1.25em 0;
+  }
+  .photoproof-align-left {
+    text-align: left;
+  }
+  .photoproof-align-center {
+    text-align: center;
+  }
+  .photoproof-align-right {
+    text-align: right;
+  }
+
+  .photoproof-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 0.85em 1.5em;
+    border: 0;
+    border-radius: var(--photoproof-radius, 8px);
+    background: var(--photoproof-bg, #0b0b0f);
+    color: var(--photoproof-fg, #fff);
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+  .photoproof-button:hover,
+  .photoproof-button:focus-visible {
+    color: var(--photoproof-fg, #fff);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(11, 11, 15, 0.25);
+  }
+  .photoproof-button:focus-visible,
+  .photoproof-link:focus-visible,
+  .photoproof-embed__fallback a:focus-visible {
+    outline: 3px solid var(--photoproof-focus, #0b0b0f);
+    outline-offset: 3px;
+  }
+  .photoproof-button__arrow {
+    color: var(--photoproof-accent, #7dfa48);
+    transition: transform 0.15s ease;
+  }
+  .photoproof-button:hover .photoproof-button__arrow {
+    transform: translateX(3px);
+  }
+
+  .photoproof-link {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--photoproof-accent, #7dfa48);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .photoproof-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .photoproof-embed {
+    margin: 1.25em 0;
+  }
+  .photoproof-embed__frame {
+    display: block;
+    width: 100%;
+    min-height: 300px;
+    border: 1px solid rgba(11, 11, 15, 0.15);
+    border-radius: var(--photoproof-radius, 8px);
+    background: #fff;
+  }
+  .photoproof-embed__fallback {
+    margin: 0.5em 0 0;
+    font-size: 0.875em;
+    text-align: right;
+  }
+  .photoproof-embed__fallback a {
+    color: inherit;
+  }
+
+  .photoproof-notice {
+    margin: 1em 0;
+    padding: 0.75em 1em;
+    border-left: 3px solid var(--photoproof-accent, #7dfa48);
+    background: rgba(11, 11, 15, 0.05);
+    font-size: 0.9em;
+  }
+
+  .photoproof-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .photoproof-button,
+    .photoproof-button__arrow {
+      transition: none;
+    }
+    .photoproof-button:hover,
+    .photoproof-button:focus-visible,
+    .photoproof-button:hover .photoproof-button__arrow {
+      transform: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .photoproof-button {
+      border: 1px solid ButtonText;
+    }
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+import { PhotoproofGallery } from "@photoproof/astro";
+
+const gallery = import.meta.env.PUBLIC_DEMO_GALLERY ?? "smith-wedding-ab12cd";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@photoproof/astro example</title>
+    <style>
+      body { font: 16px/1.5 system-ui, sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem; color: #0b0b0f; }
+      h2 { margin-top: 2.5rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Anna &amp; Nikos</h1>
+    <p>Your photos are ready. Choose the ones you want for the album.</p>
+
+    <h2>Button</h2>
+    <PhotoproofGallery gallery={gallery} />
+
+    <h2>Text link, centered</h2>
+    <PhotoproofGallery gallery={gallery} layout="link" label="See the photos" align="center" />
+
+    <h2>Embedded gallery</h2>
+    <PhotoproofGallery gallery={gallery} layout="grid" height={640} />
+  </body>
+</html>
