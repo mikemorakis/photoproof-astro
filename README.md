@@ -119,6 +119,6 @@ cd example && ...   # see example/README.md
 
 ## License
 
-GPL-2.0-or-later, the same as the photoproof.io WordPress plugin. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). The photoproof.io WordPress plugin is licensed separately, under GPL v2 or later.
 
 [photoproof.io](https://photoproof.io) is made by Michail Morakis. Questions: support@photoproof.io.

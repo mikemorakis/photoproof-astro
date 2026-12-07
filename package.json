@@ -28,7 +28,7 @@
     "url": "git+https://github.com/mikemorakis/photoproof-astro.git"
   },
   "author": "photoproof.io (https://photoproof.io)",
-  "license": "GPL-2.0-or-later",
+  "license": "MIT",
   "type": "module",
   "sideEffects": false,
   "types": "./index.ts",
