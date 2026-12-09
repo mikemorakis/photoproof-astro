@@ -16,7 +16,7 @@ photoproof.io is a photo proofing service. This package does not create gallerie
 npm install photoproof-astro
 ```
 
-Needs Astro 4.9 or newer. There is no integration to add to `astro.config`.
+Needs Astro 4.9 or newer, up through Astro 7. There is no integration to add to `astro.config`.
 
 ## Use
 
@@ -113,9 +113,11 @@ The component inherits your fonts and uses class names that start with `photopro
 ```sh
 npm install
 npm test            # vitest: helpers + component rendering (Astro container API)
-npm run typecheck   # astro check
+npm run typecheck   # astro sync && astro-check
 cd example && ...   # see example/README.md
 ```
+
+The component is built and tested on Astro 4, 5, 6, and 7. CI runs the test suite and typecheck with Astro 4.9.2, 4.16.19, 5.18.2, 6.4.8, and 7.4.14. Component tests render through the Container API, which accepts `props` starting in Astro 4.9.2. A production build of the published package also renders on Astro 4.9.0. Typecheck runs `astro sync && astro-check` so the same command works on those Astro releases.
 
 ## License
 
